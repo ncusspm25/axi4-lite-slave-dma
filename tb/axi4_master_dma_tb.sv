@@ -28,6 +28,7 @@ module axi4_master_dma_tb;
   always #5 aclk = ~aclk;
 
   int unsigned cyc = 0;
+  int wave_phase = 0;   // scenario marker for the +wave run
   always @(posedge aclk) cyc <= cyc + 1;
 
   // ---------------------------------------------------------------------------
@@ -454,6 +455,38 @@ module axi4_master_dma_tb;
     repeat (5) @(negedge aclk);
     aresetn = 1'b1;
     repeat (2) @(negedge aclk);
+
+    // ---- Waveform showcase (+wave): a few short transfers, dumped to VCD ----
+    // Built with --trace by "make wave"; the normal regression never runs this.
+    // wave_phase marks each scenario so tools/wave_svg.py can cut windows.
+    if ($test$plusargs("wave")) begin
+      $dumpfile("logs/wave_dma.vcd");
+      $dumpvars(0, axi4_master_dma_tb);
+      set_bp(100);
+      wave_phase = 1;  // 8 words, 4-beat bursts, no backpressure
+      run_xfer(32'h0000_0100, 32'h0000_3000, 8, 3, 0);
+      $display("W1 [%0t] 8 words, 4-beat bursts, no backpressure: %0d cycles", $time, last_xfer_cycles);
+      repeat (4) @(negedge aclk);
+      wave_phase = 2;  // SRC crosses a 4 KB boundary after 2 words
+      run_xfer(32'h0000_0FF8, 32'h0000_6000, 6, 15, 0);
+      $display("W2 [%0t] 6 words from 0x0FF8 (4KB split 2+4): %0d cycles", $time, last_xfer_cycles);
+      repeat (4) @(negedge aclk);
+      wave_phase = 3;  // same as W1 with 50% READY/VALID on every channel
+      set_bp(50);
+      run_xfer(32'h0000_0100, 32'h0000_3400, 8, 3, 0);
+      $display("W3 [%0t] 8 words, 4-beat bursts, 50%% backpressure: %0d cycles", $time, last_xfer_cycles);
+      repeat (4) @(negedge aclk);
+      wave_phase = 4;  // RRESP=SLVERR on the first read burst -> ERR, irq
+      set_bp(100);
+      run_xfer(32'h0000_E100, 32'h0000_4000, 4, 3, 1);
+      $display("W4 [%0t] read error (RRESP=SLVERR): %0d cycles", $time, last_xfer_cycles);
+      repeat (4) @(negedge aclk);
+      wave_phase = 0;
+      $display("checks=%0d errors=%0d", checks, errors);
+      if (errors == 0) $display("*** WAVE RUN PASSED: axi4_master_dma_tb ***");
+      else             $display("*** WAVE RUN FAILED: axi4_master_dma_tb ***");
+      $finish;
+    end
 
     // ---- D1: zero length -> DONE immediately, no bus traffic ----------------
     set_bp(100);

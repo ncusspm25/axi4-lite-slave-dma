@@ -1,0 +1,61 @@
+[*] GTKWave save file for logs/wave_dma.vcd ("make wave").
+[*] Open with:  gtkwave logs/wave_dma.vcd wave_dma.gtkw
+[dumpfile] "logs/wave_dma.vcd"
+[timestart] 0
+@200
+-CPU / AXI4-Lite
+@28
+TOP.axi4_master_dma_tb.aclk
+TOP.axi4_master_dma_tb.s_awvalid
+TOP.axi4_master_dma_tb.s_awready
+@22
+TOP.axi4_master_dma_tb.s_awaddr[11:0]
+TOP.axi4_master_dma_tb.s_wdata[31:0]
+@28
+TOP.axi4_master_dma_tb.s_bvalid
+TOP.axi4_master_dma_tb.s_arvalid
+@22
+TOP.axi4_master_dma_tb.s_rdata[31:0]
+@200
+-DMA
+@28
+TOP.axi4_master_dma_tb.dut.dma_start
+@22
+TOP.axi4_master_dma_tb.dut.u_dma.state_q[2:0]
+@200
+-AXI4 read
+@28
+TOP.axi4_master_dma_tb.m_arvalid
+TOP.axi4_master_dma_tb.m_arready
+@22
+TOP.axi4_master_dma_tb.m_araddr[31:0]
+TOP.axi4_master_dma_tb.m_arlen[7:0]
+@28
+TOP.axi4_master_dma_tb.m_rvalid
+TOP.axi4_master_dma_tb.m_rready
+@22
+TOP.axi4_master_dma_tb.m_rdata[31:0]
+TOP.axi4_master_dma_tb.m_rresp[1:0]
+@28
+TOP.axi4_master_dma_tb.m_rlast
+@200
+-AXI4 write
+@28
+TOP.axi4_master_dma_tb.m_awvalid
+TOP.axi4_master_dma_tb.m_awready
+@22
+TOP.axi4_master_dma_tb.m_awaddr[31:0]
+TOP.axi4_master_dma_tb.m_awlen[7:0]
+@28
+TOP.axi4_master_dma_tb.m_wvalid
+TOP.axi4_master_dma_tb.m_wready
+@22
+TOP.axi4_master_dma_tb.m_wdata[31:0]
+@28
+TOP.axi4_master_dma_tb.m_wlast
+TOP.axi4_master_dma_tb.m_bvalid
+TOP.axi4_master_dma_tb.m_bready
+@22
+TOP.axi4_master_dma_tb.m_bresp[1:0]
+@28
+TOP.axi4_master_dma_tb.irq

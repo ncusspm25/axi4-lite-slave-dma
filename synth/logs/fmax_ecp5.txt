@@ -1,0 +1,9 @@
+nextpnr-ecp5 0.6, LFE5U-25F speed 6, --out-of-context, target 100 MHz
+seed  post-place est  post-route Fmax   period  logic  route  LUT4  FF
+   1       79.56 MHz        77.81 MHz  12.85ns   5.9ns   7.0ns  883  329
+   2       81.61 MHz        76.34 MHz  13.10ns   5.9ns   7.2ns  883  329
+   3       88.00 MHz        78.32 MHz  12.77ns   5.7ns   7.1ns  883  329
+   4       73.65 MHz        71.27 MHz  14.03ns   5.7ns   8.3ns  883  329
+   5       84.24 MHz        77.43 MHz  12.91ns   5.9ns   7.0ns  883  329
+post-route Fmax: min 71.27  max 78.32  mean 76.23 MHz over 5 seeds
+worst seed 4 critical path: u_dma.bmax_q_TRELLIS_FF_Q_4.Q -> u_dma.beats_q_TRELLIS_FF_Q_4.DI

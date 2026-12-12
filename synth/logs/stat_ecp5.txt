@@ -1,0 +1,19 @@
+
+6. Printing statistics.
+
+=== axi_dma_top ===
+
+   Number of wires:                798
+   Number of wire bits:           2688
+   Number of public wires:         798
+   Number of public wire bits:    2688
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1119
+     CCU2C                          88
+     LUT4                          659
+     PFUMX                          35
+     TRELLIS_DPR16X4                 8
+     TRELLIS_FF                    329
+

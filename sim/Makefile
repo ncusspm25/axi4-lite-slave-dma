@@ -6,6 +6,7 @@
 #   make slave      build & run tb/axi4_lite_slave_tb.sv
 #   make dma        build & run tb/axi4_master_dma_tb.sv (system-level)
 #   make cov        merge coverage, annotate RTL, write logs/coverage_summary.txt
+#   make wave       short DMA showcase run -> logs/wave_dma.vcd + SVG waveforms in docs/img
 #   make clean
 #
 #   SEED=<n>        random seed (default 1); logs record the seed used
@@ -31,7 +32,7 @@ VFLAGS := --cc --exe --build --timing --assert -j 0 \
           --timescale 1ns/1ps \
           -Wno-fatal -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-INITIALDLY
 
-.PHONY: all lint slave dma cov clean
+.PHONY: all lint slave dma cov wave clean
 
 all: lint slave dma cov
 
@@ -77,5 +78,20 @@ cov: | $(LOG_DIR)
 	  $(LOG_DIR)/cov_merged.dat 2>&1 | tee $(LOG_DIR)/coverage_summary.txt
 	python3 cov_report.py $(LOG_DIR)/cov_merged.dat | tee -a $(LOG_DIR)/coverage_summary.txt
 
+# Waveforms: separate --trace build (no coverage) so the regression is unchanged.
+# Open logs/wave_dma.vcd in GTKWave with wave_dma.gtkw for the same signal list.
+obj_dma_wave/Vaxi4_master_dma_tb: $(RTL_ALL) $(TB_DIR)/axi4_master_dma_tb.sv sim_main.cpp
+	$(VERILATOR) --cc --exe --build --timing --assert -j 0 --trace --timescale 1ns/1ps \
+	  -Wno-fatal -Wno-WIDTHTRUNC -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL -Wno-INITIALDLY \
+	  --top-module axi4_master_dma_tb -Mdir obj_dma_wave \
+	  -CFLAGS '-DTOP_HDR=\"Vaxi4_master_dma_tb.h\" -DTOP_CLS=Vaxi4_master_dma_tb' \
+	  $(RTL_ALL) $(TB_DIR)/axi4_master_dma_tb.sv sim_main.cpp
+
+wave: obj_dma_wave/Vaxi4_master_dma_tb | $(LOG_DIR)
+	./obj_dma_wave/Vaxi4_master_dma_tb +wave +verilator+seed+$(SEED) 2>&1 | tee $(LOG_DIR)/wave_dma.log
+	@echo "seed=$(SEED)" >> $(LOG_DIR)/wave_dma.log
+	@grep -q "WAVE RUN PASSED" $(LOG_DIR)/wave_dma.log
+	python3 wave_svg.py $(LOG_DIR)/wave_dma.vcd ../docs/img | tee -a $(LOG_DIR)/wave_dma.log
+
 clean:
-	rm -rf obj_slave obj_dma $(LOG_DIR) coverage.dat
+	rm -rf obj_slave obj_dma obj_dma_wave $(LOG_DIR) coverage.dat

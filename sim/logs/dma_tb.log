@@ -70,5 +70,5 @@ D9 random transfers done (60)
 -------------------------------------------------------------------
 checks=58289 errors=0
 *** TEST PASSED: axi4_master_dma_tb ***
-- ../tb/axi4_master_dma_tb.sv:553: Verilog $finish
+- ../tb/axi4_master_dma_tb.sv:586: Verilog $finish
 seed=1

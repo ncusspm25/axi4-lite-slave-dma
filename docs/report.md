@@ -9,7 +9,8 @@
 1. **規格**（[SPEC.md](../SPEC.md)）：介面表、暫存器表、時序、錯誤回應、狀態機、假設與限制。
 2. **RTL**（`rtl/`）：AXI4-Lite slave 暫存器檔案 + AXI4 master DMA，全部可合成，Verilator `-Wall` 零警告，Yosys 合成無 latch。
 3. **驗證**（`tb/`、`sim/`）：兩個自我檢查 testbench、隨機 backpressure、AXI 記憶體模型、burst 序列參考模型、錯誤注入、功能覆蓋 bins、Verilator line/branch/toggle 覆蓋率，再用 mutation 檢查確認 testbench 真的抓得到 bug。
-4. **合成**（`synth/`）：Yosys 0.33，Xilinx 7-series 對應與製程無關閘級兩種 flow。
+4. **波形**（`make -C sim wave`）：4 個短情境輸出 VCD，畫成 SVG 放在 `docs/img/`。
+5. **合成與佈局繞線**（`synth/`）：Yosys 0.33 的 Xilinx 7-series 與製程無關兩種合成 flow；另外用 nextpnr-ecp5 0.6 在 Lattice ECP5 上跑佈局繞線，得到實際的時序數字。
 
 ## 2. 架構
 
@@ -147,7 +148,21 @@ Verilator 不支援 `covergroup`，所以功能覆蓋用 testbench 內具名的�
 
 出處：`sim/logs/dma_tb.log`（D5）。32-bit AXI 單方向上限是 4 bytes/cycle；因為讀寫不重疊，理論上限約 2 bytes/cycle，16-beat 實測 1.82 bytes/cycle 符合這個預期。要更快就得讓讀下一段與寫上一段重疊（需要兩個緩衝，或 ping-pong）。
 
-## 6. 合成結果（Yosys 0.33）
+### 5.6 波形
+
+`make -C sim wave` 用 `--trace` 另外編一份 DMA testbench（不影響上面的覆蓋率結果），只跑 4 個短情境，輸出 `sim/logs/wave_dma.vcd`，再由 `sim/wave_svg.py` 畫成 SVG。這次執行 191 個檢查、0 錯誤（`sim/logs/wave_dma.log`）。
+
+| 情境 | 圖 | 從 START 寫入完成到 irq |
+|---|---|---:|
+| AXI4-Lite 設定暫存器、START、讀狀態、W1C | [wave_lite_program.svg](img/wave_lite_program.svg) | — |
+| W1：8 words、4-beat burst、無 backpressure | [wave_w1_burst.svg](img/wave_w1_burst.svg) | 24 cycles |
+| W2：SRC 0x0FF8 起 6 words，跨 4 KB 切成 2 + 4 beats | [wave_w2_4kb_split.svg](img/wave_w2_4kb_split.svg) | 20 cycles |
+| W3：同 W1，每個通道 50% READY/VALID | [wave_w3_backpressure.svg](img/wave_w3_backpressure.svg) | 38 cycles |
+| W4：RRESP = SLVERR，收完 burst、不寫、ERR | [wave_w4_rresp_error.svg](img/wave_w4_rresp_error.svg) | 7 cycles |
+
+從 W1 可以直接看到 store-and-forward 的代價：R 的 4 拍收完才進 WR 送 AW/W，再等 B，下一段才開始讀，所以讀寫通道不會同時忙。W3 裡 READY 拉低時，VALID 與資料都保持不變。
+
+## 6. 合成結果（Yosys 0.33 + nextpnr-ecp5 0.6）
 
 細節與做法見 [synth/README.md](../synth/README.md)。
 
@@ -160,13 +175,24 @@ Verilator 不支援 `covergroup`，所以功能覆蓋用 testbench 內具名的�
 | 組合閘 | — | 1,695 |
 | Latch | 0 | 0 |
 | 最長組合路徑 | 11 cells | 35 gates |
-| Fmax | **待驗證**（沒有 STA） | **待驗證** |
+| Fmax | **待驗證**（沒有 Vivado） | 不適用 |
 
 各模組（xc7，階層式）：`axi4_lite_slave` 143 LUT / 215 FF；`axi4_master_dma` 185 LUT / 114 FF / 39 CARRY4 / 6 RAM32M。
 
+**Lattice ECP5 佈局繞線**（LFE5U-25F，速度等級 6，`--out-of-context`，目標 100 MHz，出處 `synth/logs/fmax_ecp5.txt`）：
+
+| 項目 | 結果 |
+|---|---|
+| 資源（nextpnr 打包後） | 883 LUT4（3%）、329 FF（1%）；Yosys 對應為 659 LUT4、88 CCU2C、8 DPR16X4 |
+| 佈局繞線後 Fmax，seed 1–5 | 77.81 / 76.34 / 78.32 / 71.27 / 77.43 MHz |
+| 最低 / 平均 | 71.27 / 76.23 MHz，**100 MHz 目標未達成** |
+| 關鍵路徑延遲組成（seed 1） | 12.85 ns：邏輯 5.9 ns、繞線 7.0 ns |
+
+ECP5 是本機能用免費工具跑完佈局繞線的 FPGA，這個頻率不能換算成 Xilinx 的頻率。
+
 ## 7. 關鍵路徑與改進方向
 
-`ltp` 找到的最長路徑：`rem_q` → `min(rem, burst)` → `min(…, src_room)` → `min(…, dst_room)` → `beats_q`，也就是 CALC 狀態的三段比較鏈。可行的改法：
+`ltp` 找到的最長路徑：`rem_q` → `min(rem, burst)` → `min(…, src_room)` → `min(…, dst_room)` → `beats_q`，也就是 CALC 狀態的三段比較鏈。ECP5 佈局繞線的 5 個 seed 也都把關鍵路徑報在這裡（`bmax_q` → `c_rem` 的 30-bit 比較進位鏈 → `c_src` → `chunk` → `beats_q`），所以這條路徑限制了目前的 71–78 MHz。可行的改法：
 
 1. 在 B 狀態更新位址時，同時把下一段的 `src_room`/`dst_room` 算好存進暫存器，CALC 只剩一段比較。
 2. 讀寫重疊（ping-pong 緩衝）提高吞吐量。
@@ -177,20 +203,23 @@ Verilator 不支援 `covergroup`，所以功能覆蓋用 testbench 內具名的�
 ```bash
 make -C sim                      # lint + slave_tb + dma_tb + coverage
 python3 sim/mutation_test.py     # mutation 檢查
-make -C synth                    # Yosys 合成
+make -C sim wave                 # 波形 VCD + docs/img/*.svg
+make -C synth                    # Yosys 合成 + ECP5 佈局繞線
 ```
 
 Windows：在前面加 `wsl`，路徑用 `/mnt/h/axi4-lite-slave-dma/...`。
 
-測試環境：WSL2 Ubuntu 24.04、Verilator 5.020、Yosys 0.33、g++、Python 3。
+測試環境：WSL2 Ubuntu 24.04、Verilator 5.020、Yosys 0.33、nextpnr-ecp5 0.6、g++、Python 3。
 
 ## 9. 待驗證清單
 
 | 項目 | 現況 | 下一步 |
 |---|---|---|
-| Fmax / WNS | 待驗證 | Vivado OOC 合成 + `create_clock`，或 OpenSTA + liberty |
+| Xilinx Fmax / WNS | 待驗證（ECP5 已有佈局繞線數字，見 §6） | Vivado OOC 合成 + `create_clock` |
 | Vivado LUT/FF 數 | 待驗證 | 同上；Yosys 數字僅供參考 |
-| Place & route | 沒有做 | Vivado 或 nextpnr |
+| Xilinx place & route | 沒有做（只有 ECP5） | Vivado |
+| 100 MHz 時序收斂 | 未達成（ECP5 最高 78.32 MHz） | 依 §7 第 1 點把 4KB 剩餘量提前算好 |
+| ASIC 面積 | 待驗證 | 需要 standard cell liberty |
 | 形式驗證（SVA / SBY） | 沒有做 | 用 SymbiYosys 證明 AXI 握手規則與 4KB 性質 |
 | 其他 seed | 只記錄 seed = 1 | `make -C sim SEED=<n>` 多跑幾個 |
 | 第三方 AXI VIP 交叉驗證 | 沒有做 | 本專案的記憶體模型與檢查器是自己寫的，可能和 RTL 有相同的理解錯誤 |
@@ -199,4 +228,4 @@ Windows：在前面加 `wsl`，路徑用 `/mnt/h/axi4-lite-slave-dma/...`。
 
 > Designed an AXI4-Lite register file and an AXI4 burst DMA engine in SystemVerilog (4 KB-boundary-safe INCR bursts up to 16 beats, full ready/valid backpressure, SLVERR/irq handling), from a one-page spec to synthesizable RTL.
 > Built self-checking Verilator testbenches with an AXI memory model, randomized backpressure, a burst-sequence reference model and error injection; 85/85 functional bins hit, 100% RTL branch coverage, and 8/8 injected RTL bugs detected.
-> Synthesized with Yosys for Xilinx 7-series (328 LUTs, 329 FFs, 6 LUTRAMs, no latches) and identified the chunk-length min() chain as the critical logic path.
+> Synthesized with Yosys (Xilinx 7-series: 328 LUTs, 329 FFs, 6 LUTRAMs, no latches) and placed-and-routed on Lattice ECP5 with nextpnr (71–78 MHz post-route over 5 seeds), tracing the critical path to the chunk-length min() chain.

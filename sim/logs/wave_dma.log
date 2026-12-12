@@ -1,0 +1,14 @@
+=== axi4_master_dma_tb start ===
+W1 [611000] 8 words, 4-beat bursts, no backpressure: 24 cycles
+W2 [1151000] 6 words from 0x0FF8 (4KB split 2+4): 20 cycles
+W3 [1871000] 8 words, 4-beat bursts, 50% backpressure: 38 cycles
+W4 [2281000] read error (RRESP=SLVERR): 7 cycles
+checks=191 errors=0
+*** WAVE RUN PASSED: axi4_master_dma_tb ***
+- ../tb/axi4_master_dma_tb.sv:488: Verilog $finish
+seed=1
+wave_svg: ../docs/img/wave_w1_burst.svg  (31 cycles)
+wave_svg: ../docs/img/wave_w2_4kb_split.svg  (27 cycles)
+wave_svg: ../docs/img/wave_w3_backpressure.svg  (45 cycles)
+wave_svg: ../docs/img/wave_w4_rresp_error.svg  (14 cycles)
+wave_svg: ../docs/img/wave_lite_program.svg  (58 cycles)

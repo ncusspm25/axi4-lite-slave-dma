@@ -1,0 +1,9 @@
+# Yosys synthesis for Lattice ECP5, feeding nextpnr-ecp5 place-and-route.
+# Run from synth/:  yosys -l logs/synth_ecp5.log -s synth_ecp5.ys
+# This flow exists because it is the free toolchain that gives a real
+# post-route timing number on this machine. The Fmax is for ECP5, not Xilinx.
+read_verilog -sv ../rtl/axi4_lite_slave.sv ../rtl/axi4_master_dma.sv ../rtl/axi_dma_top.sv
+hierarchy -check -top axi_dma_top
+synth_ecp5 -top axi_dma_top -json logs/axi_dma_top_ecp5.json
+tee -o logs/stat_ecp5.txt stat
+check -assert

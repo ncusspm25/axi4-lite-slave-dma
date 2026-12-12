@@ -1,0 +1,453 @@
+Warning: Use of default value for --package is deprecated. Please add '--package CABGA381' to arguments.
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:       883/24288     3%
+Info:         logic LUTs:    659/24288     2%
+Info:         carry LUTs:    176/24288     0%
+Info:           RAM LUTs:     32/ 3036     1%
+Info:          RAMW LUTs:     16/ 6072     0%
+
+Info:      Total DFFs:       329/24288     1%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     121 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info: Checksum: 0x76f504e2
+
+Info: Annotating ports with timing budgets for target frequency 100.00 MHz
+Info: Checksum: 0x1aa0efff
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     0/  197     0%
+Info: 	                DCCA:     0/   56     0%
+Info: 	              DP16KD:     0/   56     0%
+Info: 	          MULT18X18D:     0/   28     0%
+Info: 	              ALU54B:     0/   14     0%
+Info: 	             EHXPLLL:     0/    2     0%
+Info: 	             EXTREFB:     0/    1     0%
+Info: 	                DCUA:     0/    1     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  128     0%
+Info: 	            SIOLOGIC:     0/   69     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/    8     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:   329/24288     1%
+Info: 	        TRELLIS_COMB:   925/24288     3%
+Info: 	        TRELLIS_RAMW:     8/ 3036     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 852 cells, random placement wirelen = 46671.
+Info:     at initial placer iter 0, wirelen = 184
+Info:     at initial placer iter 1, wirelen = 116
+Info:     at initial placer iter 2, wirelen = 131
+Info:     at initial placer iter 3, wirelen = 130
+Info: Running main analytical placer, max placement attempts per cell = 199080.
+Info:     at iteration #1, type ALL: wirelen solved = 127, spread = 5614, legal = 8689; time = 0.06s
+Info:     at iteration #2, type ALL: wirelen solved = 348, spread = 3630, legal = 6451; time = 0.05s
+Info:     at iteration #3, type ALL: wirelen solved = 630, spread = 3507, legal = 6334; time = 0.05s
+Info:     at iteration #4, type ALL: wirelen solved = 1123, spread = 2878, legal = 5773; time = 0.05s
+Info:     at iteration #5, type ALL: wirelen solved = 1345, spread = 2669, legal = 5847; time = 0.05s
+Info:     at iteration #6, type ALL: wirelen solved = 1446, spread = 2575, legal = 5904; time = 0.05s
+Info:     at iteration #7, type ALL: wirelen solved = 1586, spread = 2715, legal = 5713; time = 0.04s
+Info:     at iteration #8, type ALL: wirelen solved = 1744, spread = 2639, legal = 6014; time = 0.05s
+Info:     at iteration #9, type ALL: wirelen solved = 1764, spread = 2811, legal = 5505; time = 0.05s
+Info:     at iteration #10, type ALL: wirelen solved = 1909, spread = 2623, legal = 5674; time = 0.04s
+Info:     at iteration #11, type ALL: wirelen solved = 1927, spread = 2552, legal = 5936; time = 0.05s
+Info:     at iteration #12, type ALL: wirelen solved = 1941, spread = 2807, legal = 5585; time = 0.04s
+Info:     at iteration #13, type ALL: wirelen solved = 2081, spread = 2708, legal = 5771; time = 0.05s
+Info:     at iteration #14, type ALL: wirelen solved = 2107, spread = 2693, legal = 6055; time = 0.05s
+Info: HeAP Placer Time: 0.82s
+Info:   of which solving equations: 0.21s
+Info:   of which spreading cells: 0.04s
+Info:   of which strict legalisation: 0.44s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 82, wirelen = 5505
+Info:   at iteration #5: temp = 0.000000, timing cost = 67, wirelen = 3929
+Info:   at iteration #10: temp = 0.000000, timing cost = 72, wirelen = 3739
+Info:   at iteration #15: temp = 0.000000, timing cost = 80, wirelen = 3666
+Info:   at iteration #20: temp = 0.000000, timing cost = 65, wirelen = 3570
+Info:   at iteration #23: temp = 0.000000, timing cost = 67, wirelen = 3555 
+Info: SA placement time 1.04s
+
+Info: Max frequency for clock 'aclk': 84.24 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ -1871,  -1315) |**+
+Info: [ -1315,   -759) |+
+Info: [  -759,   -203) | 
+Info: [  -203,    353) |+
+Info: [   353,    909) |***+
+Info: [   909,   1465) |**********+
+Info: [  1465,   2021) |******************+
+Info: [  2021,   2577) |********************************+
+Info: [  2577,   3133) |******************************+
+Info: [  3133,   3689) |*********************************+
+Info: [  3689,   4245) |*********************+
+Info: [  4245,   4801) |*************************+
+Info: [  4801,   5357) |**************+
+Info: [  5357,   5913) |****************+
+Info: [  5913,   6469) |************************ 
+Info: [  6469,   7025) |**********************+
+Info: [  7025,   7581) |*********************+
+Info: [  7581,   8137) |**************************************************+
+Info: [  8137,   8693) |************************************************************ 
+Info: [  8693,   9249) |*********+
+Info: Checksum: 0xcd93d89c
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 2617 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      177        804 |  177   804 |      1805|       0.16       0.16|
+Info:       2000 |      332       1553 |  155   749 |       966|       0.11       0.26|
+Info:       3000 |      420       2437 |   88   884 |        60|       0.12       0.39|
+Info:       3075 |      436       2496 |   16    59 |         0|       0.02       0.40|
+Info: Routing complete.
+Info: Router1 time 0.40s
+Info: Checksum: 0x92e636b7
+
+Info: Critical path report for clock 'aclk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_dma.bmax_q_TRELLIS_FF_Q_4.Q
+Info:  1.7  2.2    Net u_dma.bmax_q[0] budget 0.000000 ns (13,8) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_13$CCU2_COMB0.A
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:92.16-92.22
+Info:  0.4  2.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_13$CCU2_COMB0.FCO
+Info:  0.0  2.6    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_13$CCU2_FCI_INT budget 0.000000 ns (11,5) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_13$CCU2_COMB1.FCI
+Info:  0.0  2.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_13$CCU2_COMB1.FCO
+Info:  0.0  2.6    Net u_dma.c_rem_LUT4_Z_D[1] budget 0.000000 ns (11,5) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.7  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_FCI_INT budget 0.000000 ns (11,5) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net u_dma.c_rem_LUT4_Z_D[3] budget 0.000000 ns (11,5) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.8  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (11,5) -> (11,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net u_dma.c_rem_LUT4_Z_D[5] budget 0.000000 ns (11,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.8  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net u_dma.c_rem_LUT4_Z_D[7] budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.9  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.9    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.9  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net u_dma.c_rem_LUT4_Z_D[9] budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_12$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.0  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_12$CCU2_COMB0.FCO
+Info:  0.0  3.0    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_12$CCU2_FCI_INT budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_12$CCU2_COMB1.FCI
+Info:  0.0  3.0  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_12$CCU2_COMB1.FCO
+Info:  0.0  3.0    Net u_dma.c_rem_LUT4_Z_D[11] budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_11$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.1  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_11$CCU2_COMB0.FCO
+Info:  0.0  3.1    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_11$CCU2_FCI_INT budget 0.000000 ns (12,5) -> (12,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_11$CCU2_COMB1.FCI
+Info:  0.0  3.1  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_11$CCU2_COMB1.FCO
+Info:  0.0  3.1    Net u_dma.c_rem_LUT4_Z_D[13] budget 0.000000 ns (12,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_10$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.1  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_10$CCU2_COMB0.FCO
+Info:  0.0  3.1    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_10$CCU2_FCI_INT budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_10$CCU2_COMB1.FCI
+Info:  0.0  3.1  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_10$CCU2_COMB1.FCO
+Info:  0.0  3.1    Net u_dma.c_rem_LUT4_Z_D[15] budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_9$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.2  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_9$CCU2_COMB0.FCO
+Info:  0.0  3.2    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_9$CCU2_FCI_INT budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_9$CCU2_COMB1.FCI
+Info:  0.0  3.2  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_9$CCU2_COMB1.FCO
+Info:  0.0  3.2    Net u_dma.c_rem_LUT4_Z_D[17] budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_8$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.3  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_8$CCU2_COMB0.FCO
+Info:  0.0  3.3    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_8$CCU2_FCI_INT budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_8$CCU2_COMB1.FCI
+Info:  0.0  3.3  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_8$CCU2_COMB1.FCO
+Info:  0.0  3.3    Net u_dma.c_rem_LUT4_Z_D[19] budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_7$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.3  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_7$CCU2_COMB0.FCO
+Info:  0.0  3.3    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_7$CCU2_FCI_INT budget 0.000000 ns (13,5) -> (13,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_7$CCU2_COMB1.FCI
+Info:  0.0  3.3  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_7$CCU2_COMB1.FCO
+Info:  0.0  3.3    Net u_dma.c_rem_LUT4_Z_D[21] budget 0.000000 ns (13,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.4  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB0.FCO
+Info:  0.0  3.4    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_FCI_INT budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB1.FCI
+Info:  0.0  3.4  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB1.FCO
+Info:  0.0  3.4    Net u_dma.c_rem_LUT4_Z_D[23] budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.5  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0  3.5    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0  3.5  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0  3.5    Net u_dma.c_rem_LUT4_Z_D[25] budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB0.FCO
+Info:  0.0  3.6    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_FCI_INT budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB1.FCI
+Info:  0.0  3.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB1.FCO
+Info:  0.0  3.6    Net u_dma.c_rem_LUT4_Z_D[27] budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  3.6    Net u_dma.c_rem_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (14,5) -> (14,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  3.6  Source u_dma.c_rem_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  3.6    Net $nextpnr_CCU2C_7$CIN budget 0.000000 ns (14,5) -> (15,5)
+Info:                Sink $nextpnr_CCU2C_7$CCU2_COMB0.FCI
+Info:  0.4  4.1  Source $nextpnr_CCU2C_7$CCU2_COMB0.F
+Info:  0.2  4.3    Net u_dma.c_rem_LUT4_Z_D[29] budget 0.000000 ns (15,5) -> (15,5)
+Info:                Sink u_dma.c_rem_LUT4_Z_3.D
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:107.19-107.41
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.2  4.5  Source u_dma.c_rem_LUT4_Z_3.F
+Info:  1.1  5.7    Net u_dma.c_rem[1] budget 0.000000 ns (15,5) -> (14,6)
+Info:                Sink u_dma.c_rem_CCU2C_A0_2$CCU2_COMB1.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4  6.1  Source u_dma.c_rem_CCU2C_A0_2$CCU2_COMB1.FCO
+Info:  0.0  6.1    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D[2] budget 0.000000 ns (14,6) -> (14,6)
+Info:                Sink u_dma.c_rem_CCU2C_A0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:108.19-108.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  6.2  Source u_dma.c_rem_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0  6.2    Net u_dma.c_rem_CCU2C_A0_1$CCU2_FCI_INT budget 0.000000 ns (14,6) -> (14,6)
+Info:                Sink u_dma.c_rem_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.0  6.2  Source u_dma.c_rem_CCU2C_A0_1$CCU2_COMB1.FCO
+Info:  0.0  6.2    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D[4] budget 0.000000 ns (14,6) -> (14,6)
+Info:                Sink u_dma.c_rem_CCU2C_A0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:108.19-108.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  6.3  Source u_dma.c_rem_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0  6.3    Net u_dma.c_rem_CCU2C_A0$CCU2_FCI_INT budget 0.000000 ns (14,6) -> (14,6)
+Info:                Sink u_dma.c_rem_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.0  6.3  Source u_dma.c_rem_CCU2C_A0$CCU2_COMB1.FCO
+Info:  0.0  6.3    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D[6] budget 0.000000 ns (14,6) -> (15,6)
+Info:                Sink u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:108.19-108.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  6.3  Source u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0  6.3    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_FCI_INT budget 0.000000 ns (15,6) -> (15,6)
+Info:                Sink u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0  6.3  Source u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0  6.3    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D[8] budget 0.000000 ns (15,6) -> (15,6)
+Info:                Sink u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:108.19-108.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  6.4  Source u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  6.4    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (15,6) -> (15,6)
+Info:                Sink u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  6.4  Source u_dma.c_src_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  6.4    Net $nextpnr_CCU2C_5$CIN budget 0.000000 ns (15,6) -> (15,6)
+Info:                Sink $nextpnr_CCU2C_5$CCU2_COMB0.FCI
+Info:  0.4  6.9  Source $nextpnr_CCU2C_5$CCU2_COMB0.F
+Info:  0.7  7.6    Net u_dma.c_src_LUT4_Z_D_LUT4_Z_D[10] budget 0.000000 ns (15,6) -> (12,6)
+Info:                Sink u_dma.c_src_LUT4_Z_D_LUT4_Z.D
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:108.19-108.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2  7.8  Source u_dma.c_src_LUT4_Z_D_LUT4_Z.F
+Info:  0.6  8.4    Net u_dma.c_src_LUT4_Z_D[2] budget 0.000000 ns (12,6) -> (12,6)
+Info:                Sink u_dma.c_src_LUT4_Z_4.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.7  Source u_dma.c_src_LUT4_Z_4.F
+Info:  1.1  9.7    Net u_dma.c_src[0] budget 0.000000 ns (12,6) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0_2$CCU2_COMB0.A
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:103.23-103.28
+Info:  0.4 10.2  Source u_dma.c_src_CCU2C_A0_2$CCU2_COMB0.FCO
+Info:  0.0 10.2    Net u_dma.c_src_CCU2C_A0_2$CCU2_FCI_INT budget 0.000000 ns (12,7) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0_2$CCU2_COMB1.FCI
+Info:  0.0 10.2  Source u_dma.c_src_CCU2C_A0_2$CCU2_COMB1.FCO
+Info:  0.0 10.2    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D[2] budget 0.000000 ns (12,7) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:109.19-109.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 10.3  Source u_dma.c_src_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0 10.3    Net u_dma.c_src_CCU2C_A0_1$CCU2_FCI_INT budget 0.000000 ns (12,7) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.0 10.3  Source u_dma.c_src_CCU2C_A0_1$CCU2_COMB1.FCO
+Info:  0.0 10.3    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D[4] budget 0.000000 ns (12,7) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:109.19-109.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 10.3  Source u_dma.c_src_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0 10.3    Net u_dma.c_src_CCU2C_A0$CCU2_FCI_INT budget 0.000000 ns (12,7) -> (12,7)
+Info:                Sink u_dma.c_src_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.0 10.3  Source u_dma.c_src_CCU2C_A0$CCU2_COMB1.FCO
+Info:  0.0 10.3    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D[6] budget 0.000000 ns (12,7) -> (13,7)
+Info:                Sink u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:109.19-109.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 10.4  Source u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0 10.4    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_FCI_INT budget 0.000000 ns (13,7) -> (13,7)
+Info:                Sink u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0 10.4  Source u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0 10.4    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D[8] budget 0.000000 ns (13,7) -> (13,7)
+Info:                Sink u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:109.19-109.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 10.5  Source u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0 10.5    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (13,7) -> (13,7)
+Info:                Sink u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0 10.5  Source u_dma.chunk_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 10.5    Net $nextpnr_CCU2C_3$CIN budget 0.000000 ns (13,7) -> (13,7)
+Info:                Sink $nextpnr_CCU2C_3$CCU2_COMB0.FCI
+Info:  0.4 10.9  Source $nextpnr_CCU2C_3$CCU2_COMB0.F
+Info:  0.7 11.6    Net u_dma.chunk_LUT4_Z_D_LUT4_Z_D[10] budget 1.524000 ns (13,7) -> (11,7)
+Info:                Sink u_dma.chunk_LUT4_Z_D_LUT4_Z.D
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:109.19-109.40
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2 11.8  Source u_dma.chunk_LUT4_Z_D_LUT4_Z.F
+Info:  0.7 12.5    Net u_dma.chunk_LUT4_Z_D[2] budget 1.524000 ns (11,7) -> (10,8)
+Info:                Sink u_dma.chunk_LUT4_Z_2.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.8  Source u_dma.chunk_LUT4_Z_2.F
+Info:  0.1 12.9    Net u_dma.chunk[2] budget 1.015000 ns (10,8) -> (10,8)
+Info:                Sink u_dma.beats_q_TRELLIS_FF_Q_2.DI
+Info:                Defined in:
+Info:                  ../rtl/axi_dma_top.sv:84.34-94.4
+Info:                  ../rtl/axi4_master_dma.sv:103.30-103.35
+Info:  0.0 12.9  Setup u_dma.beats_q_TRELLIS_FF_Q_2.DI
+Info: 5.9 ns logic, 7.0 ns routing
+
+Warning: Max frequency for clock 'aclk': 77.43 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [ -2915,  -2319) |**+
+Info: [ -2319,  -1723) | 
+Info: [ -1723,  -1127) | 
+Info: [ -1127,   -531) | 
+Info: [  -531,     65) | 
+Info: [    65,    661) | 
+Info: [   661,   1257) |*+
+Info: [  1257,   1853) |***+
+Info: [  1853,   2449) |**********+
+Info: [  2449,   3045) |*******+
+Info: [  3045,   3641) |******************+
+Info: [  3641,   4237) |*********************+
+Info: [  4237,   4833) |******************************+
+Info: [  4833,   5429) |********************************************+
+Info: [  5429,   6025) |********* 
+Info: [  6025,   6621) |********************+
+Info: [  6621,   7217) |************************ 
+Info: [  7217,   7813) |********************+
+Info: [  7813,   8409) |************************************************************ 
+Info: [  8409,   9005) |****************************************************** 
+2 warnings, 0 errors
+
+Info: Program finished normally.

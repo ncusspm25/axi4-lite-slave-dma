@@ -9,6 +9,9 @@
 int main(int argc, char** argv) {
     const std::unique_ptr<VerilatedContext> contextp{new VerilatedContext};
     contextp->commandArgs(argc, argv);
+#if VM_TRACE
+    contextp->traceEverOn(true);   // "make wave" builds with --trace
+#endif
     const std::unique_ptr<TOP_CLS> topp{new TOP_CLS{contextp.get(), "TOP"}};
 
     // Event-driven loop for --timing designs (clock is generated in the TB).
