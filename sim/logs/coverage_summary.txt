@@ -1,0 +1,17 @@
+Total coverage (251/303) 82.00%
+See lines with '%00' in logs/annotated
+
+RTL code coverage (merged slave_tb + dma_tb, per point across instances)
+file                   type        covered  total     pct
+axi4_lite_slave.sv     v_branch         28     28  100.0%
+axi4_lite_slave.sv     v_line           29     29  100.0%
+axi4_lite_slave.sv     v_toggle        443    464   95.5%
+axi4_master_dma.sv     v_branch         28     28  100.0%
+axi4_master_dma.sv     v_line            9     10   90.0%
+axi4_master_dma.sv     v_toggle        367    450   81.6%
+axi_dma_top.sv         v_toggle        291    409   71.1%
+ALL RTL                v_branch         56     56  100.0%
+ALL RTL                v_line           38     39   97.4%
+ALL RTL                v_toggle       1101   1323   83.2%
+
+Uncovered points: 223

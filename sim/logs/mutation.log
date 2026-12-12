@@ -1,0 +1,11 @@
+M1 [dma  ] DMA ignores the SRC 4 KB boundary                -> KILLED (43 error lines; first: [40511000] ERROR: AR: burst crosses 4KB (addr=00000ff0 beats=16))
+M2 [dma  ] DMA ignores RRESP errors                         -> KILLED (2 error lines; first: [72490000] ERROR: INT_STATUS.ERR=0 expected 1)
+M3 [dma  ] DMA does not advance the source address          -> KILLED (177 error lines; first: [11951000] ERROR: data mismatch: 36 of 37 words (src=00000200 dst=00005000))
+M4 [dma  ] DMA always writes buffer entry 0                 -> KILLED (93 error lines; first: [1151000] ERROR: data mismatch: 1 of 2 words (src=00000100 dst=00003100))
+M5 [slave] W1C clear wins over a simultaneous set (event lost) -> KILLED (1 error lines; first: [8820000] ERROR: read 0x018 data=00000000 exp=00000001)
+M6 [slave] START accepted while busy                        -> KILLED (14 error lines; first: [7070000] ERROR: write 0x000 resp=0 exp=2)
+M7 [slave] BVALID dropped without BREADY                    -> KILLED (1 error lines; first: [1232000] ERROR: BVALID dropped before BREADY)
+M8 [slave] WSTRB ignored                                    -> KILLED (140 error lines; first: [3140000] ERROR: read 0x01c data=77fc0f08 exp=65d5e308)
+
+MUTATION SCORE: 8 / 8 mutants killed
+exit=0

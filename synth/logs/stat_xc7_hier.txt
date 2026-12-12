@@ -1,0 +1,85 @@
+
+6. Printing statistics.
+
+=== $paramod\axi4_lite_slave\ADDR_W=s32'00000000000000000000000000001100 ===
+
+   Number of wires:                353
+   Number of wire bits:            969
+   Number of public wires:          48
+   Number of public wire bits:     460
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                544
+     FDRE                          211
+     FDSE                            4
+     INV                           186
+     LUT2                           15
+     LUT3                           47
+     LUT4                            5
+     LUT5                            7
+     LUT6                           69
+
+=== $paramod\axi4_master_dma\ID_W=s32'00000000000000000000000000000100 ===
+
+   Number of wires:                345
+   Number of wire bits:           1426
+   Number of public wires:          53
+   Number of public wire bits:     430
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                507
+     CARRY4                         39
+     FDRE                          112
+     FDSE                            2
+     INV                           157
+     LUT2                           28
+     LUT3                          104
+     LUT4                            8
+     LUT5                           16
+     LUT6                           29
+     MUXF7                           4
+     MUXF8                           2
+     RAM32M                          6
+
+=== axi_dma_top ===
+
+   Number of wires:                 59
+   Number of wire bits:            409
+   Number of public wires:          59
+   Number of public wire bits:     409
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod\axi4_lite_slave\ADDR_W=s32'00000000000000000000000000001100      1
+     $paramod\axi4_master_dma\ID_W=s32'00000000000000000000000000000100      1
+
+=== design hierarchy ===
+
+   axi_dma_top                       1
+     $paramod\axi4_lite_slave\ADDR_W=s32'00000000000000000000000000001100      1
+     $paramod\axi4_master_dma\ID_W=s32'00000000000000000000000000000100      1
+
+   Number of wires:                757
+   Number of wire bits:           2804
+   Number of public wires:         160
+   Number of public wire bits:    1299
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1051
+     CARRY4                         39
+     FDRE                          323
+     FDSE                            6
+     INV                           343
+     LUT2                           43
+     LUT3                          151
+     LUT4                           13
+     LUT5                           23
+     LUT6                           98
+     MUXF7                           4
+     MUXF8                           2
+     RAM32M                          6
+

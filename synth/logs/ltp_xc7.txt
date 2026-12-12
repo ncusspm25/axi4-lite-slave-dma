@@ -1,0 +1,15 @@
+12. Executing LTP pass (find longest path).
+
+Longest topological path in axi_dma_top (length=11):
+    0: \u_dma.rem_q [15]
+    1: $abc$19737$auto$blifparse.cc:525:parse_blif$19800.A [0] (via $abc$19737$auto$blifparse.cc:525:parse_blif$19802)
+    2: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:107$12364.P [3] (via $abc$19737$auto$blifparse.cc:525:parse_blif$20040)
+    3: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:107$12364.CO [3] (via $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:107$12364.genblk1.slice[0].genblk1.carry4)
+    4: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:107$12364.CO [5] (via $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:107$12364.genblk1.slice[1].genblk1.carry4)
+    5: $techmap20848$abc$19737$auto$blifparse.cc:525:parse_blif$20036.A [1] (via $abc$19737$auto$blifparse.cc:525:parse_blif$19998)
+    6: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:108$12366.genblk1.S [1] (via $abc$19737$auto$blifparse.cc:525:parse_blif$20060)
+    7: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:108$12366.CO [2] (via $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:108$12366.genblk1.slice[0].genblk1.carry4)
+    8: $techmap21060$abc$19737$auto$blifparse.cc:525:parse_blif$20034.A [1] (via $abc$19737$auto$blifparse.cc:525:parse_blif$19997)
+    9: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:109$12368.genblk1.S [1] (via $abc$19737$auto$blifparse.cc:525:parse_blif$20062)
+   10: $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:109$12368.CO [2] (via $flatten\u_dma.$lt$../rtl/axi4_master_dma.sv:109$12368.genblk1.slice[0].genblk1.carry4)
+   11: $auto$xilinx_dffopt.cc:347:execute$21576 (via $auto$xilinx_dffopt.cc:341:execute$21575)

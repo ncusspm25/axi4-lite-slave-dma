@@ -1,0 +1,21 @@
+# Yosys synthesis for Xilinx 7-series (generic xc7 cell library, no P&R).
+# Run from synth/:  yosys -l logs/synth_xc7.log -s synth_xc7.ys
+read_verilog -sv ../rtl/axi4_lite_slave.sv ../rtl/axi4_master_dma.sv ../rtl/axi_dma_top.sv
+hierarchy -check -top axi_dma_top
+
+# Out-of-context IP synthesis: no I/O buffers, no BUFG (-noiopad -noclkbuf).
+# Hierarchical run first: per-module resource breakdown.
+synth_xilinx -family xc7 -top axi_dma_top -noiopad -noclkbuf
+tee -o logs/stat_xc7_hier.txt stat
+
+# Flattened run: whole-design numbers and logic depth.
+design -reset
+read_verilog -sv ../rtl/axi4_lite_slave.sv ../rtl/axi4_master_dma.sv ../rtl/axi_dma_top.sv
+synth_xilinx -family xc7 -top axi_dma_top -flatten -noiopad -noclkbuf
+tee -o logs/stat_xc7_flat.txt stat
+# Longest topological path through combinational cells only: flops (FD*) and
+# distributed RAM (RAM32M) are excluded from the selection, so they cut paths.
+# This is a logic-depth proxy (cell levels), NOT a timing number.
+tee -o logs/ltp_xc7.txt ltp t:FD* t:RAM32M %u %n
+check -assert
+write_verilog -noattr logs/axi_dma_top_xc7_netlist.v

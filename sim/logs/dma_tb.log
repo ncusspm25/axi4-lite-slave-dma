@@ -1,0 +1,74 @@
+=== axi4_master_dma_tb start ===
+D1 zero-length done
+D2 lengths 1..16 done
+D3 burst settings 1..16 done
+D4 4KB boundary done
+D5 1 KB transfer, 16-beat bursts, no backpressure: 562 cycles from START to irq
+D5 1 KB transfer,  4-beat bursts, no backpressure: 706 cycles from START to irq
+D6 heavy backpressure done
+D7 error injection done
+D8 START while busy done
+D9 random transfers done (60)
+
+---------------- functional coverage (DMA system) ----------------
+  [x] AR burst len 1                     hits=541
+  [x] AR burst len 2                     hits=326
+  [x] AR burst len 3                     hits=105
+  [x] AR burst len 4                     hits=252
+  [x] AR burst len 5                     hits=215
+  [x] AR burst len 6                     hits=35
+  [x] AR burst len 7                     hits=73
+  [x] AR burst len 8                     hits=107
+  [x] AR burst len 9                     hits=67
+  [x] AR burst len 10                    hits=44
+  [x] AR burst len 11                    hits=10
+  [x] AR burst len 12                    hits=14
+  [x] AR burst len 13                    hits=48
+  [x] AR burst len 14                    hits=31
+  [x] AR burst len 15                    hits=35
+  [x] AR burst len 16                    hits=59
+  [x] AW burst len 1                     hits=541
+  [x] AW burst len 2                     hits=326
+  [x] AW burst len 3                     hits=105
+  [x] AW burst len 4                     hits=252
+  [x] AW burst len 5                     hits=215
+  [x] AW burst len 6                     hits=35
+  [x] AW burst len 7                     hits=73
+  [x] AW burst len 8                     hits=107
+  [x] AW burst len 9                     hits=67
+  [x] AW burst len 10                    hits=44
+  [x] AW burst len 11                    hits=10
+  [x] AW burst len 12                    hits=14
+  [x] AW burst len 13                    hits=48
+  [x] AW burst len 14                    hits=31
+  [x] AW burst len 15                    hits=35
+  [x] AW burst len 16                    hits=57
+  [x] zero-length transfer               hits=1
+  [x] single-burst transfer              hits=27
+  [x] multi-burst transfer               hits=74
+  [x] burst cut by SRC 4KB boundary      hits=7
+  [x] burst cut by DST 4KB boundary      hits=11
+  [x] burst ends exactly on 4KB          hits=26
+  [x] AR stall (arvalid&&!arready)       hits=2280
+  [x] R gap inside burst                 hits=6633
+  [x] AW stall (awvalid&&!awready)       hits=2235
+  [x] W stall (wvalid&&!wready)          hits=8749
+  [x] B wait (bready&&!bvalid)           hits=2244
+  [x] AW before first W                  hits=559
+  [x] first W before AW                  hits=520
+  [x] AW and first W same cycle          hits=881
+  [x] RRESP SLVERR -> ERR                hits=2
+  [x] BRESP SLVERR -> ERR                hits=1
+  [x] irq from DONE                      hits=102
+  [x] irq from ERR                       hits=3
+  [x] START while busy -> SLVERR         hits=1
+  [x] back-to-back transfers             hits=60
+  [x] run with no backpressure           hits=4
+  [x] run with heavy backpressure        hits=22
+  [x] address bits [31:16] != 0          hits=3380
+  FUNCTIONAL COVERAGE: 55 / 55 bins hit (100%)
+-------------------------------------------------------------------
+checks=58289 errors=0
+*** TEST PASSED: axi4_master_dma_tb ***
+- ../tb/axi4_master_dma_tb.sv:553: Verilog $finish
+seed=1

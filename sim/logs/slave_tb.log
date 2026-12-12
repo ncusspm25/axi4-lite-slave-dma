@@ -1,0 +1,48 @@
+=== axi4_lite_slave_tb start ===
+T1 reset values done
+T2 RW registers done
+T3 byte strobes done
+T4 CTRL/START done
+T5 START while busy done
+T6 error responses done
+T7 interrupts done
+T8 ordering/backpressure done
+T9 random traffic done (600 ops)
+
+---------------- functional coverage (axi4_lite_slave) ----------------
+  [x] wr CTRL                            hits=46
+  [x] wr SRC                             hits=50
+  [x] wr DST                             hits=39
+  [x] wr LEN                             hits=29
+  [x] wr INT_EN                          hits=36
+  [x] wr INT_STATUS (W1C)                hits=24
+  [x] wr SCRATCH                         hits=57
+  [x] rd CTRL                            hits=22
+  [x] rd STATUS                          hits=25
+  [x] rd SRC/DST/LEN                     hits=69
+  [x] rd INT_EN                          hits=27
+  [x] rd INT_STATUS                      hits=31
+  [x] rd SCRATCH                         hits=27
+  [x] rd VERSION                         hits=32
+  [x] SLVERR wr RO reg                   hits=64
+  [x] SLVERR wr unmapped                 hits=54
+  [x] SLVERR rd unmapped                 hits=60
+  [x] SLVERR START while busy            hits=2
+  [x] partial WSTRB                      hits=202
+  [x] AW before W                        hits=38
+  [x] W before AW                        hits=48
+  [x] AW and W same cycle                hits=354
+  [x] B backpressure (bvalid&&!bready)   hits=221
+  [x] R backpressure (rvalid&&!rready)   hits=355
+  [x] irq from DONE                      hits=1
+  [x] irq from ERR                       hits=1
+  [x] irq cleared by W1C                 hits=2
+  [x] set+clear same cycle               hits=1
+  [x] START pulse                        hits=16
+  [x] AW stalled (awvalid&&!awready)     hits=7
+  FUNCTIONAL COVERAGE: 30 / 30 bins hit (100%)
+------------------------------------------------------------------------
+checks=2458 errors=0
+*** TEST PASSED: axi4_lite_slave_tb ***
+- ../tb/axi4_lite_slave_tb.sv:532: Verilog $finish
+seed=1

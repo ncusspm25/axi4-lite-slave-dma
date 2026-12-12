@@ -1,0 +1,26 @@
+
+11. Printing statistics.
+
+=== axi_dma_top ===
+
+   Number of wires:                760
+   Number of wire bits:           2835
+   Number of public wires:         160
+   Number of public wire bits:    1299
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1048
+     CARRY4                         39
+     FDRE                          323
+     FDSE                            6
+     INV                           343
+     LUT2                           40
+     LUT3                          145
+     LUT4                           21
+     LUT5                           28
+     LUT6                           94
+     MUXF7                           2
+     MUXF8                           1
+     RAM32M                          6
+

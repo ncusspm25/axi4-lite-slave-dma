@@ -1,0 +1,9 @@
+# Yosys technology-independent synthesis (internal gate library).
+# Run from synth/:  yosys -l logs/synth_generic.log -s synth_generic.ys
+read_verilog -sv ../rtl/axi4_lite_slave.sv ../rtl/axi4_master_dma.sv ../rtl/axi_dma_top.sv
+hierarchy -check -top axi_dma_top
+synth -top axi_dma_top -flatten
+tee -o logs/stat_generic.txt stat
+# Logic depth in generic gates; all flop types excluded from the selection.
+tee -o logs/ltp_generic.txt ltp t:*DFF* %n
+check -assert
